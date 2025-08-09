@@ -1,0 +1,201 @@
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    transition: 0.2s;
+}
+
+/* VARIABLES */
+:root{
+    --main-bg-color: rgb(201, 147, 77);
+    --nd-bg-color: rgb(230, 180, 104);
+    --rd-bg-color: rgb(252, 238, 199);
+
+    --main-txt-color: rgb(255, 255, 255);
+    --nd-txt-color: rgb(253, 224, 171);
+
+    --main-box-shadow-color: rgba(82, 47, 2, 0.548);
+    --main-border-color: rgb(240, 111, 25);
+    
+    --splash-screen-bg-color: linear-gradient(rgb(214, 95, 16),rgb(216, 130, 17));
+
+    --main-btn-bg-color: rgb(241, 139, 44);
+    --nd-btn-bg-color: rgb(226, 109, 13);
+
+    --main-item-bg-color: rgb(224, 141, 72);
+    --nd-item-bg-color: rgb(201, 120, 53);
+}
+
+/* USEFUL CLASSES */
+.no-opacity { opacity: 0; }
+.selected { filter: brightness(80%) saturate(130%); }
+.select-btn-on{
+    background-color: inherit;
+}
+
+/* HTML ELEMENTS */
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: var(--main-bg-color);
+}
+button {
+    cursor: pointer;
+}
+
+/* SITE */
+.splash-screen{
+    position: absolute;
+    width: 100%;
+    height: 0%;
+    z-index: 1;
+    background-image: var(--splash-screen-bg-color);
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 80%;
+    height: 80%;
+    background-color: var(--nd-bg-color);
+    border-radius: 40px;
+    box-shadow: 0px 0px 10px 2px var(--main-box-shadow-color);
+}
+.row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+.row:last-child {
+    height: 20%;
+    font-size: 16px;
+    font-weight: bolder;
+    color: var(--main-txt-color);
+}
+.row:last-child::after,
+.row:last-child::before {
+    margin: 0px 5px;
+    content: "--";
+}
+.card {
+    padding: 0px 20px 40px 20px;
+    min-width: 30%;
+    height: 90%;
+    border: 3px solid var(--main-border-color);
+    border-radius: 20px;
+}
+.card-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 30%;
+    color: var(--main-txt-color);
+}
+.card-title h1 {
+    margin: 0px  6px;
+}
+.card-items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 70%;
+}
+.item-inside-card {
+    overflow: hidden;
+    margin-bottom: 10px;
+    width: 160px;
+    height: 18%;
+    font-size: 14px;
+    font-weight: bolder;
+    text-transform: capitalize;
+    color: var(--main-txt-color);
+    background-color: var(--main-item-bg-color);
+    border: none;
+    border-radius: 14px;
+}
+.item-inside-card:hover {
+    background-color: var(--nd-item-bg-color);
+    transition: 0.2s;
+}
+
+.buttons {
+    margin: 0px 20px;
+    display: flex;
+    flex-direction: column;
+}
+.regular-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 40px;
+    background-color: var(--main-btn-bg-color);
+    border: none;
+    border-radius: 12px;
+}
+.regular-btn:hover,
+#add-element-form select:hover {
+    background-color: var(--nd-btn-bg-color);
+    transition: 0.2s;
+}
+.restart-btn svg { transition: none; }
+.restart-btn:hover svg{
+    transform: rotate(360deg);
+    transition: 0.4s;
+}
+.move-btn:nth-child(4) { border-radius: 12px 12px 0px 0px; }
+.move-btn:nth-child(5) { border-radius: 0px 0px 12px 12px; }
+.regular-btn svg {
+    width: 23px;
+    fill: var(--nd-txt-color);
+}
+.add-element-btn {
+    height: 105%;
+    font-size: 14px;
+    font-weight: bolder;
+    color: var(--main-txt-color);
+    border-radius: 8px;
+}
+.card-title-btn {
+    width: 40px;
+}
+#add-element-form {
+    margin-top: 40px;
+    justify-content: space-around;
+    color: var(--main-txt-color);
+    font-weight: 900;
+}
+#add-element-form input {
+    padding: 0px 5px;
+    height: 25px;
+    background-color: var(--rd-bg-color);
+    border: 3px solid var(--main-border-color);
+    outline: none;
+}
+#add-element-form input[type="number"] {
+    -moz-appearance: textfield;
+    width: 20%;
+}
+#add-element-form select {
+    cursor: pointer;
+    padding: 0px 5px;
+    height: 30px;
+    color: var(--main-txt-color);
+    font-weight: 800;
+    background-color: var(--main-btn-bg-color);
+    border: none;
+    border-radius: 8px;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
